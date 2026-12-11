@@ -408,8 +408,8 @@ BT.saveRoutine = r => { BT.state.customRoutines = BT.state.customRoutines || {};
 BT.resetRoutine = id => { if (BT.state.customRoutines) delete BT.state.customRoutines[id]; };
 
 /* body areas — used for the "部位分布" stats, the split days and substitution */
-BT.AREAS = ['足踝', '髋与外开', '核心', '平衡', '把杆技术', '柔韧', '跳跃', '热身放松'];
-const CAT_AREA = { footAnkle:'足踝', turnout:'髋与外开', core:'核心', balance:'平衡', centre:'平衡', barre:'把杆技术', flex:'柔韧', jump:'跳跃', warmup:'热身放松' };
+BT.AREAS = ['足踝', '髋与外开', '核心', '肩与手臂', '平衡', '把杆技术', '柔韧', '跳跃', '热身放松'];
+const CAT_AREA = { upper:'肩与手臂', footAnkle:'足踝', turnout:'髋与外开', core:'核心', balance:'平衡', centre:'平衡', barre:'把杆技术', flex:'柔韧', jump:'跳跃', warmup:'热身放松' };
 BT.areaOf = code => { const e = BT.ex(code); return e.area || CAT_AREA[e.cat] || '其他'; };
 
 /* loads (阻力): ex.load = 'band' | 'kg' | null. A set may carry `load` (band index or kg). */
@@ -575,7 +575,14 @@ const S = {
   spot:     { label: 'Dance Magazine · Spotting tips', url: 'https://www.dancemagazine.com/?p=46989' },
   wyon:     { label: 'Wyon 等 2013 · 力量与拉伸对主动幅度的 RCT（16–18 岁舞者）', url: 'https://paulogentil.com/pdf/A%20Comparison%20of%20Strength%20and%20Stretch%20Interventions%20on%20Active%20and%20Passive%20Ranges%20of%20Movement%20in%20Dancers%20-%20A%20Randomized%20Controlled%20Trial.pdf' },
   acsm:     { label: 'ACSM 力量训练建议（AFP 1999 转述，8–12 次、每周 2–3 天）', url: 'https://www.aafp.org/afp/1999/0115/p473.html' },
-  sralab:   { label: 'Shirley Ryan AbilityLab · 舞者拉伸', url: 'https://www.sralab.org/articles/blog/stretching-dancers' }
+  sralab:   { label: 'Shirley Ryan AbilityLab · 舞者拉伸', url: 'https://www.sralab.org/articles/blog/stretching-dancers' },
+  teacherL1:{ label: '老师材料 · Lesson 1 了解足踝解剖与运动学', url: '', verified: true },
+  teacherL2:{ label: '老师材料 · Lesson 2 足底足背筋膜球松解与感知', url: '', verified: true },
+  teacherCat:{ label: '老师材料 · 第一阶段教学内容研发目录（足底与足踝训练）', url: '', verified: true },
+  teacherDB:{ label: '老师材料 · 常见动作纠正数据库', url: '', verified: true },
+  turnoutIADMS:{ label: 'IADMS 资源文件 · 舞者外开的补充训练', url: 'https://iadms.org/media/rqqj1eg1/iadms-resource-paper-turnout-for-dancers-supplemental-training.pdf' },
+  shoulder: { label: 'IADMS 资源文件 · 肩关节复合体（给老师）', url: 'https://iadms.org/media/5785/iadms-resource-paper-shoulder-complex.pdf' },
+  hyperext: { label: 'Pointe · 3 个控制膝超伸的练习（视频）', url: 'https://pointemagazine.com/video-3-exercises-to-control-knee-hyperextension/' }
 };
 
 const BARRE = '把杆/椅背', BAND = '弹力带', BALL = '小球', ROLLER = '泡沫轴', MAT = '瑜伽垫', ANKLE_W = '脚踝沙袋', DUMBBELL = '哑铃';
@@ -942,7 +949,107 @@ const exercises = [
     ['四点跪，手在肩下、膝在髋下', '吸气时胸口向前、尾骨上提，呼气时背一节一节拱起', '每节脊柱都参与，范围以舒服为限'],
     ['只动腰', '憋气'],
     '不追求末端；腰痛加重就减小幅度。',
-    [MAT], { doseNote: '8 次，配合呼吸', gentleFor: ['核心'] })
+    [MAT], { doseNote: '8 次，配合呼吸', gentleFor: ['核心'] }),
+  /* ===== v3 additions（2026-12）：按老师「第一阶段教学内容研发目录」和「常见动作纠正数据库」补充的专项训练 ===== */
+  /* 足底与足踝：松解与感知 → 肌群激活 → 动态控制 → 动作整合 */
+  X('FA13', '筋膜球足底松解', 'relâchement plantaire (balle)*', 'Plantar ball release', 'footAnkle', 'duration', true, 'L0',
+    { sets: 1, hold: 60, rest: 0 },
+    ['坐在椅子上，球放在足弓下，脚趾放松，不去抓球', '先前后滚：从前脚掌附近到脚后跟前方，45–60 秒', '再左右滚：前脚掌 → 足弓 → 脚跟前方，30–45 秒，感受内侧、外侧有什么不同', '做完一只脚先站起来，和没松解的那只脚比一比接地感，再做另一只'],
+    ['用身体重量往下压球', '滚得太快', '遇到痛点反复用力按'],
+    '松解不是越痛越有效。急性损伤、红肿发热、麻木或不明原因的持续疼痛不做；出现刺痛、麻木、触电感立即停止。足背只用手轻柔处理，不用球压。',
+    [BALL], { doseNote: '老师 Lesson 2：每只脚约 1.5 分钟，全程 5–6 分钟；放在基训或足踝训练之前', source: S.teacherL2 }),
+  X('FA14', '脚趾主动舒展', 'écartement des orteils*', 'Toe spread', 'footAnkle', 'count', false, 'L0',
+    { sets: 2, reps: 10, hold: 3, rest: 20 },
+    ['坐着或站着，脚跟和前脚掌都贴地', '把五个脚趾向前、向两边张开、拉长，停 3 秒', '小脚趾也要主动离开第四趾', '放松，再张开'],
+    ['脚趾卷起来或翘离地面', '足弓塌下去，踝往内倒'],
+    '脚底抽筋就停下放松。一开始张不开很正常，可以先用手帮忙分开脚趾再自己保持。',
+    [], { doseNote: '老师目录 2-1；剂量未核实', source: S.teacherCat }),
+  X('FA15', '毛巾/弹力带抓握', 'préhension des orteils*', 'Towel / band toe grip', 'footAnkle', 'count', true, 'L0',
+    { sets: 2, reps: 10, rest: 30 },
+    ['坐着，脚下平铺毛巾或弹力带，脚跟固定不动', '用脚趾根部（跖趾关节）往下压，把毛巾一点点拉向自己', '脚趾是"长"着往下推，不是指尖往里抠', '每拉一次都放松再来'],
+    ['脚跟离地，靠整只脚挪', '只用指尖抠，脚趾缩成一团'],
+    '这是推地力量练习，不是让你上课时抓地。脚底抽筋就停。',
+    [], { doseNote: '老师目录 2-3「弹力带抓握训练」；剂量未核实', source: S.teacherCat }),
+  X('FA16', '足踝活动度（膝碰墙）', 'flexion dorsale contre le mur*', 'Knee-to-wall ankle mobility', 'footAnkle', 'count', true, 'L0',
+    { sets: 2, reps: 10, rest: 20 },
+    ['面对墙弓步站，前脚尖离墙约一拳', '前膝向前去碰墙，脚跟始终压地', '膝盖对准第 2 趾，不往里倒', '轻松碰到墙了就把脚往后挪一点'],
+    ['脚跟抬起来', '足弓塌下去、膝往内扣来"换"距离'],
+    '踝前侧有夹挤痛时停，减小幅度。左右差距大的，记下来告诉老师。',
+    [], { doseNote: '老师目录 1-4「足踝活动度准备」；Lesson 1：踝背屈受限时 plié 会脚跟提前抬起', source: S.teacherL1 }),
+
+  /* 芭蕾动作整合（老师目录第 4 部分） */
+  X('IN01', 'Demi-plié 足底支撑', 'demi-plié（慢速离心）', 'Slow demi-plié with tripod foot', 'barre', 'count', false, 'L0',
+    { sets: 2, reps: 4, rest: 30 },
+    ['一位或二位，先感受脚后跟、大脚趾根、小脚趾根三点都在地上', '用 4 拍慢慢下去：膝盖对第 2–3 趾，足弓不塌', '最低点不停顿、不"坐"下去，保持向上的感觉', '用 4 拍推地上来，像把地板推开'],
+    ['下到最低点放松，整个人"坐"下去', '膝盖往里扣、足弓塌', '骨盆往后坐或翘臀'],
+    '膝不舒服就减小深度；外开只用髋能主动控制的角度。',
+    [BARRE], { doseNote: '老师目录 4-1；每个位置 4 次，4 拍下 4 拍上', source: S.teacherCat }),
+  X('IN02', 'Tendu 足底推地', 'battement tendu（分段推地）', 'Tendu with floor push', 'barre', 'count', false, 'L0',
+    { sets: 2, reps: 4, rest: 20 },
+    ['一位扶把，另一只手放在同侧胯骨上', '分三段出：脚跟离地 → 半脚掌推地 → 脚尖，收回按相反顺序', '手下的胯骨始终不动，主力腿一直向上拔', '先往旁做，稳了再前、后'],
+    ['骨盆跟着动作腿往外移或转开', '主力腿坐胯', '跳过半脚掌，一下子绷到脚尖'],
+    '外开只用髋能控制的角度；脚背发紧时减小绷脚力度。',
+    [BARRE], { doseNote: '老师目录 4-2；每个方向 4 次慢速，左右各做一遍', source: S.teacherCat }),
+  X('IN03', 'Pirouette 垂直支撑', 'préparation de pirouette (relevé retiré)', 'Pirouette prep: relevé retiré hold', 'centre', 'count', true, 'L1',
+    { sets: 2, reps: 4, rest: 45 },
+    ['五位或四位 demi-plié 准备', '推地直接上 relevé retiré，停 2 拍', '停住时头顶继续向上，主力侧不往下沉', '有控制地落回五位 demi-plié，不砸'],
+    ['上去前身体先往下坐一下', '上到 relevé 后重心往后、脚跟往下掉', '落下时砸地'],
+    '不转圈，只练垂直支撑。先扶把，平脚 retiré 稳了再上 relevé；踝不稳或疼痛时回到 CT02。',
+    [BARRE], { doseNote: '老师目录 4-4；每侧 4 次；剂量未核实', source: S.teacherCat }),
+
+  /* 肩胛与上肢 */
+  X('SH01', '靠墙滑臂', 'glissés au mur*', 'Wall slide', 'upper', 'count', false, 'L0',
+    { sets: 2, reps: 8, rest: 30 },
+    ['背靠墙站，脚离墙一小步，后脑、上背、骶骨贴墙', '手臂成"W"贴墙，先让肩胛轻轻往下放', '手臂沿墙慢慢往上滑到"Y"，再滑回', '全程肋骨不往前顶，脖子保持长'],
+    ['一举手就耸肩', '腰离开墙、肋骨顶出来'],
+    '肩前侧有夹挤痛时只滑到不痛的高度。',
+    [], { doseNote: '剂量未核实', source: S.shoulder }),
+  X('SH02', '弹力带肩胛下沉后缩', 'abaissement des omoplates (élastique)*', 'Band scapular depression & retraction', 'upper', 'count', false, 'L0',
+    { sets: 2, reps: 10, rest: 30 },
+    ['双手握弹力带，手臂在 première 的高度', '先让肩胛往后、往下"滑进口袋"，再把手臂拉开到 seconde', '停 1 秒，有控制地回到 première', '肩膀离耳朵远，手肘不掉'],
+    ['用耸肩把带子拉开', '手肘先塌下去'],
+    '肩痛时停；选最轻的弹力带开始。',
+    [BAND], { doseNote: '剂量未核实', source: S.shoulder }),
+
+  /* 核心与髋：分离控制、伸髋、脊柱 */
+  X('HP01', '仰卧屈髋分离', 'dissociation de hanche couché*', 'Supine heel slide & knee lift', 'core', 'count', true, 'L0',
+    { sets: 2, reps: 8, rest: 30 },
+    ['仰卧屈膝，骨盆中立，手放在两侧胯骨上', '呼气，一只脚沿地面慢慢滑出伸直，再滑回', '会了以后换成：抬膝到小腿与地面平行，再放下', '手下的胯骨不动、不歪，腰不拱起来'],
+    ['腿一动骨盆就跟着翻或歪', '憋气'],
+    '腰痛加重就减小幅度。',
+    [MAT], { doseNote: '老师纠正数据库「核心与髋关节分离控制」；剂量未核实', source: S.teacherDB }),
+  X('HP02', '俯卧伸髋', 'extension de hanche couché*', 'Prone hip extension', 'core', 'count', true, 'L0',
+    { sets: 2, reps: 8, hold: 2, rest: 30 },
+    ['俯卧，额头放在手背上，耻骨轻压地，腹部轻收', '一条腿先往远处"变长"，再微微离地', '停 2 秒，慢慢放下', '高度很低就对了，腰不能挤'],
+    ['为了抬高把腰拱起来', '骨盆翻开、另一侧胯骨离地'],
+    '腰椎后伸时痛的先就医，不做这条。',
+    [MAT], { doseNote: '剂量未核实；也可以屈膝 90° 做，更容易找到臀部发力', source: S.lumbar }),
+  X('SP01', '俯卧上背伸展', 'extension thoracique couché*', 'Prone upper-back extension (swan prep)', 'core', 'count', false, 'L0',
+    { sets: 2, reps: 6, rest: 30 },
+    ['俯卧，手放在肩旁，耻骨轻压地', '头和胸骨先往前远处延长，再小幅抬起上胸', '下肋骨还贴着地，力量在上背', '慢慢一节一节放下'],
+    ['用手推地把自己撑起来', '后伸全部挤在腰上'],
+    '下背痛并且后伸时加重的，先就医。',
+    [MAT], { doseNote: '剂量未核实', source: S.lumbar }),
+  X('CO10', '90/90 呼吸', 'respiration 90/90*', '90/90 breathing', 'core', 'count', false, 'L0',
+    { sets: 1, reps: 6, rest: 0 },
+    ['仰卧，双脚踩在墙上或小腿放在椅子上，髋、膝都约 90°', '鼻子吸气，让肋骨往两侧和后背扩', '嘴慢慢呼气，前侧肋骨往下、往里收', '呼完停一下，再吸'],
+    ['吸气时胸口和肋骨往上顶', '呼气太快'],
+    '头晕就恢复正常呼吸。',
+    [MAT], { doseNote: '6 次慢呼吸；剂量未核实' }),
+
+  /* 腿部稳定、单腿承重 */
+  X('KN01', '膝盖找"正直"', 'genoux tendus sans verrouiller*', 'Straight-not-locked knee control', 'balance', 'count', false, 'L0',
+    { sets: 2, reps: 8, hold: 3, rest: 20 },
+    ['平行站或一位扶把，膝先微微弯', '慢慢伸到"正直"停住：大腿前侧和后侧一起收紧', '重心在脚掌偏前，不往脚跟上压', '侧面照镜子：踝、膝、髋大致在一条线，停 3 秒'],
+    ['一伸就往后推到底', '重心压到脚跟'],
+    '膝超伸的人伸到"正直"就够，不追求腿往后弯的线条。',
+    [BARRE], { doseNote: '老师纠正数据库「腿部肌肉稳定关节练习」；剂量未核实', source: S.hyperext }),
+  X('TO08', '主力腿外开保持', 'en dehors de la jambe de terre*', 'Standing-leg turnout hold', 'turnout', 'count', true, 'L0',
+    { sets: 2, reps: 5, hold: 5, rest: 30 },
+    ['一位扶把，动作脚抬到 cou-de-pied 或 retiré', '主力腿的大腿继续往外转，膝盖朝旁', '脚底三点不滚动，骨盆不跟着转', '停 5 秒，放下休息'],
+    ['抬腿后主力腿的膝盖转回前面', '用脚往外拧，足弓塌'],
+    '只用能主动控制的外开；髋前侧夹挤痛时减小角度。',
+    [BARRE], { doseNote: '老师纠正数据库「单腿承重与髋关节稳定」；剂量未核实', source: S.teacherDB })
 ];
 
 /* ---------- v2: loads, progression ranges, alternatives ----------
@@ -1021,7 +1128,23 @@ const V2 = {
   WU03: { alts: [['WU06', '同目标']] },
   WU04: { prog: NOPROG(60), alts: [['WU03', '不用道具'], ['WU05', '同目标']] },
   WU05: { alts: [['WU03', '同目标']] },
-  WU06: { prog: NOPROG(8), alts: [['WU03', '同目标']] }
+  WU06: { prog: NOPROG(8), alts: [['WU03', '同目标']] },
+
+  FA13: { prog: NOPROG(60), alts: [['WU02', '不用道具'], ['FA14', '同目标']] },
+  FA14: { prog: { step: 1, max: 15 }, alts: [['FA02', '同目标'], ['FA01', '更难']] },
+  FA15: { prog: { step: 1, max: 15 }, alts: [['FA14', '更温和'], ['FA03', '同目标']] },
+  FA16: { prog: { step: 1, max: 15 }, alts: [['FL05', '同目标'], ['WU02', '更温和']] },
+  IN01: { prog: { step: 1, max: 8 }, alts: [['BR01', '同目标'], ['FA01', '更温和']] },
+  IN02: { prog: { step: 1, max: 8 }, alts: [['BR03', '同目标'], ['FA09', '更温和']] },
+  IN03: { prog: { step: 1, max: 6 }, alts: [['CT02', '更温和'], ['BA02', '同目标']] },
+  SH01: { prog: { step: 1, max: 12 }, alts: [['SH02', '同目标'], ['BA07', '更难']] },
+  SH02: { load: 'band', loadProp: BAND, prog: { step: 1, max: 15 }, loadNote: '从最轻的弹力带开始', alts: [['SH01', '不用道具'], ['BA07', '同目标']] },
+  HP01: { prog: { step: 1, max: 12 }, alts: [['CO01', '更难'], ['CO09', '同目标']] },
+  HP02: { prog: { step: 1, max: 12 }, alts: [['CO09', '更温和'], ['CO05', '更难']] },
+  SP01: { prog: { step: 1, max: 10 }, alts: [['WU06', '更温和'], ['BA04', '更难']] },
+  CO10: { prog: NOPROG(6), alts: [['WU05', '同目标']] },
+  KN01: { prog: { step: 1, max: 12 }, alts: [['BA01', '同目标'], ['CO04', '同目标']] },
+  TO08: { prog: { step: 1, max: 8 }, alts: [['TO03', '更温和'], ['CT02', '同目标'], ['TO01', '同目标']] }
 };
 exercises.forEach(e => {
   const v = V2[e.code];
@@ -1031,6 +1154,61 @@ exercises.forEach(e => {
     else e[k] = v[k];
   });
 });
+
+/* ---------- 示范视频（YouTube，只放链接，不下载、不转存） ----------
+ * 都是现成的公开视频，按动作找的最接近的示范；已核对视频存在、标题和频道，
+ * 内容是否和 app 要点完全一致待老师确认。note = 看视频时要注意的差别。 */
+const YT = (id, title, ch, note) => ({ id, url: 'https://www.youtube.com/watch?v=' + id, title, ch, note: note || '' });
+const VIDEOS = {
+  FA13: YT('KpGsib2rgqA', 'Relieve Tension: Plantar Fascia Release With a Massage Ball', 'Natural Mobility', '视频是站姿；初次练习按老师建议坐着做，压力更好控制。'),
+  FA14: YT('W2b238lcfx4', 'Toe splaying exercise', 'FootBodySole Footcare'),
+  FA02: YT('L6fy1quJDOk', 'Big and Little Toe Lifts', 'B3 Physical Therapy'),
+  FA01: YT('cIn8bZAwnIQ', 'Foot Doming, or Short Foot Exercise', 'Beacon Physical Therapy'),
+  FA15: YT('dVDMUuWtX00', 'Foot & Ankle Exercise: Towel Toe Curls', 'stoneclinicPT', '注意用脚趾根部往下压，不是只用指尖抠。'),
+  FA16: YT('CRgmHELYh3A', 'Knee to Wall Ankle Mobilization', 'Alex McBrairty'),
+  FA03: YT('VnlQcQVLCzc', 'Foot strengthening exercises - Pointing into a theraband', 'The Dance Physio'),
+  FA09: YT('VnlQcQVLCzc', 'Foot strengthening exercises - Pointing into a theraband', 'The Dance Physio', '视频用了弹力带；没有弹力带时动作顺序一样，只是没有阻力。'),
+  FA04: YT('YIbmJoXpI6M', 'Seated Ankle Eversion with a Resistance Band', 'Feel Good Life with Coach Todd'),
+  FA12: YT('YIbmJoXpI6M', 'Seated Ankle Eversion with a Resistance Band', 'Feel Good Life with Coach Todd', '视频用了弹力带；无带版本动作方向一样。'),
+  FA05: YT('XdelFogMwrE', 'Stop Sickling in Relevé: Foot Strength Tips for Adult Ballet Dancers', 'Veronica K Ballet'),
+  FA07: YT('XdelFogMwrE', 'Stop Sickling in Relevé: Foot Strength Tips for Adult Ballet Dancers', 'Veronica K Ballet'),
+  FA10: YT('XdelFogMwrE', 'Stop Sickling in Relevé: Foot Strength Tips for Adult Ballet Dancers', 'Veronica K Ballet'),
+  FA06: YT('JZrtBSp1KAc', 'Eccentric calf heel raise progression', 'Total Physical Therapy'),
+  FA11: YT('JZrtBSp1KAc', 'Eccentric calf heel raise progression', 'Total Physical Therapy', '先只做视频里的双脚版本。'),
+  FL05: YT('osYF1clbyMs', 'Standing Calf Stretch - Straight and Bent Knee', 'Dr. Christy Lee'),
+  TO01: YT('O_UO4fZBd2Q', 'Clamshells for dancers', 'O.B. Training & Sports Performance'),
+  TO05: YT('ShVLiffPb9Y', 'Turn Up Your Turnout: 15 Minute Turnout Workout for Dancers!', 'Dr. Jenna Loewer', '15 分钟跟练，里面有坐姿和仰卧的主动外旋。'),
+  TO07: YT('ShVLiffPb9Y', 'Turn Up Your Turnout: 15 Minute Turnout Workout for Dancers!', 'Dr. Jenna Loewer', '15 分钟跟练，里面有坐姿和仰卧的主动外旋。'),
+  TO03: YT('k6Ns5qXWhno', '13-Min Turnout Exercises for Dancers', 'Train Like a Ballerina'),
+  TO04: YT('k6Ns5qXWhno', '13-Min Turnout Exercises for Dancers', 'Train Like a Ballerina'),
+  TO08: YT('JC2pD0CTf1E', 'Standing Leg Turnout - with Lisa Howell & The Ballet Blog', 'The Ballet Blog with Lisa Howell'),
+  BR01: YT('-H0QQ2YNviA', 'Plié tips: Demi plié / Grand plié in 1st, 2nd, 4th and 5th positions', 'MB Ballet Academy'),
+  IN01: YT('-H0QQ2YNviA', 'Plié tips: Demi plié / Grand plié in 1st, 2nd, 4th and 5th positions', 'MB Ballet Academy', '看 demi-plié 的部分；app 里改成 4 拍下、4 拍上的慢速版本。'),
+  BR03: YT('naQYLqw_d_o', 'How To Point and Shape the Feet in Tendu', 'Ballerinas By Night'),
+  IN02: YT('zXMWxenCsXI', 'How to do a ballet tendu for beginners', 'Pilates & Ballet With Annie', 'app 里多加了一只手扶胯骨，确认骨盆不动。'),
+  BA02: YT('nYACmtrALvc', 'Pirouette Exercises For Balance, Strength, and Control', 'BodyKinect by Kendall'),
+  IN03: YT('nYACmtrALvc', 'Pirouette Exercises For Balance, Strength, and Control', 'BodyKinect by Kendall', '只做到 relevé retiré 停住，不转圈。'),
+  CT01: YT('7YnML-YZwBk', 'How to Spot and Improve Your Ballet Turns for Adult Beginners', 'Gulf Coast Dancenter'),
+  CO01: YT('qxY_0Wrkxw8', 'How to do physio led Pilates exercises: Dead Bug', 'Complete Pilates'),
+  HP01: YT('7gG9XXiLmFE', 'Heel Slides: Lumbo-Pelvic Stability', 'Brilliant Body Pilates and Fitness'),
+  CO06: YT('l7AHP5h1AdQ', 'How to Do Leg Lowering | Core Control & Spinal Stability', 'Peak Functional'),
+  SH01: YT('SoC1P-Aoywk', 'Wall slides for scapular stability', 'Total PT'),
+  SH02: YT('KsEcyebnUOI', 'Scapular Retraction and Depression with Band', 'JW Physio Rehabilitation and Fitness', 'app 里把手臂放在 première 的高度，拉开到 seconde。'),
+  BA07: YT('WNlQWQBbo8M', 'How to do a Port de Bras for back strength & mobility', 'Ballet Based Movement', '视频是双脚站的 port de bras；app 里在单腿平衡上做。'),
+  HP02: YT('_RDvzF3cDs8', 'Prone Hip Extension (w/ Bent Knee) | Glute Activation', 'Stampede Performance', '视频是屈膝版本；伸直腿时同样要求腰不拱。'),
+  SP01: YT('HOMPVf4EF6c', 'Pilates Essential Exercise: Prone Spine Extension', 'ID Pilates'),
+  FL02: YT('KiTGo4L4Bgg', 'Half Kneeling Hip Flexor Stretch with Posterior Pelvic Tilt', 'Nathan Keaney'),
+  CO05: YT('pd5FnfjhNRs', 'How To Properly Do A Bird Dog', 'Wellen', '视频是通用的 bird dog；芭蕾版本腿往后"变长"、可以外开，骨盆不转。'),
+  BA04: YT('-ni4_DkQRxE', 'Arabesque Bootcamp | Back Exercises', 'Kathryn Morgan'),
+  CO08: YT('s8Hh8UI0l_Q', 'Exercise Tutorial: Side Plank Knees Bent', 'Travis Tarrant'),
+  CO03: YT('s8Hh8UI0l_Q', 'Exercise Tutorial: Side Plank Knees Bent', 'Travis Tarrant', '视频是屈膝版本；直腿版本身体要求一样。'),
+  CO04: YT('sVfp4LN9niA', 'How To Do A Single Leg Glute Bridge', 'PureGym'),
+  KN01: YT('bwlL0PQs29g', '2 simple exercises to control hyperextended knees', 'Core de Ballet'),
+  JP00: YT('AzZLYpEc93E', 'Jump Landing Technique', 'BSR Physical Therapy', '视频是一般运动员的落地；芭蕾落地还要经过脚尖、脚掌。'),
+  CO10: YT('ERfHfl_6bGY', '90/90 breathing - Reduce your rib flare', 'Pilates with Cassie'),
+  BA01: YT('T6Dc8ewTJ9A', 'Single Leg Balance Progression', 'BSR Physical Therapy', '先只做睁眼、平脚的版本。')
+};
+exercises.forEach(e => { if (VIDEOS[e.code]) e.video = VIDEOS[e.code]; });
 
 /* ---------- routines ---------- */
 const I = (code, sets, o) => Object.assign({ code, sets, perSide: !!(exercises.find(e => e.code === code) || {}).perSide, block: 'main' }, o || {});
@@ -1238,48 +1416,77 @@ const templates = {
 })();
 
 /* ---------- common corrections (~20) ---------- */
-const CC = (id, text, synonyms, area, links, appearsIn, tip) => ({ id, text, synonyms, area, links, appearsIn, tip, review: '待审核' });
+/* 纠正 → 专项训练（2026-12 重写）
+ * 前 10 条按老师「常见动作纠正数据库」：text = 老师的原话，focus = 对应专项训练。
+ * 其余为补充条目（src: '补充'），等老师确认。
+ * links 按老师目录的顺序排：松解/感知 → 激活 → 动态控制 → 动作整合。
+ * why = 为什么这样配，给学生看，也给老师审核。 */
+const CC = (id, text, synonyms, area, links, appearsIn, tip, more) => Object.assign({ id, text, synonyms, area, links, appearsIn, tip, review: '待审核', src: '补充', focus: '', why: '' }, more || {});
+const T = '老师';
 const commonCorrections = [
-  CC('C01', '镰刀脚', ['脚往外滚', 'sickling', '脚腕歪了'], '足踝', ['FA04', 'FA07', 'FA05'], ['BR03', 'BR04', 'CT02', 'BA02'],
-    '绷脚和立半脚尖时，力线对准第 2 趾，从小腿到脚背是一条直线。'),
-  CC('C02', '外开不够 / 拧膝盖', ['膝盖没对脚尖', '脚拧出来', '膝盖朝前'], '髋', ['TO01', 'TO04', 'TO05'], ['BR01', 'BR03', 'BR05'],
-    '外开从髋转出来，脚只开到膝盖能对准的角度。少一点外开、对线正确，比拧出来的大角度更安全。'),
-  CC('C03', '膝没伸直', ['膝盖软', '腿没拉直'], '腿', ['BR03', 'FA03', 'TO05'], ['BR03', 'BR04', 'BR06', 'BR09'],
-    '伸直是"拉长"，不是往后锁死；膝超伸的人伸到正直就好。'),
-  CC('C04', '翘臀 / 骨盆前倾', ['撅屁股', '塌腰', '骨盆没摆正'], '骨盆', ['CO01', 'CO05', 'CO02'], ['BR01', 'BR02', 'BR09', 'BA04'],
-    '想象尾骨轻轻向下延长，腹部向上收，不是夹紧臀部。'),
-  CC('C05', '耸肩', ['肩膀起来了', '脖子短了'], '肩背', ['CO02', 'CO03', 'WU03'], ['BR01', 'BR09', 'CT02', 'BA04'],
-    '肩膀往下放、脖子变长；手臂从背部发力，不从肩膀提起来。'),
-  CC('C06', '重心在后', ['坐在脚跟上', '往后靠'], '全身', ['FA07', 'FA05', 'BA01'], ['BR01', 'BR03', 'CT02', 'BA02'],
-    '重心放在脚掌偏前一点，像随时能上半脚尖。'),
-  CC('C07', '支撑腿坐胯', ['主力腿坐胯', '主力腿没拔起来', '胯塌了'], '髋', ['TO01', 'CO03', 'BA01'], ['BR03', 'BR06', 'BR09', 'CT02'],
-    '支撑侧向上拔，从头顶到脚底像有一条线，用臀部侧面把胯托住。'),
-  CC('C08', '提胯', ['动作腿胯起来了', '胯抬高了'], '髋', ['CO03', 'TO01', 'CO05'], ['BR04', 'BR09', 'BR10', 'BA02'],
-    '腿的高度不超过骨盆能保持水平的高度，两侧胯骨一样高。'),
-  CC('C09', '脚背没推地', ['脚没推出去', '脚底没力'], '足踝', ['FA03', 'FA01', 'FA02'], ['BR03', 'BR04', 'BR05'],
-    '往前出脚跟先走、往后出脚尖先走，都经过半脚掌再推到脚尖，像把地板推开。'),
-  CC('C10', '肋骨外翻', ['肋骨打开', '胸口顶出来'], '躯干', ['CO01', 'CO02', 'WU03'], ['BR09', 'BA04', 'CT02'],
-    '呼气时让前侧肋骨往下、往里收，背还是长的。'),
-  CC('C11', '手肘塌', ['手臂塌了', '肘掉了'], '手臂', ['CO02', 'CO03'], ['BR01', 'BR03', 'BR09'],
-    '手肘像被下面轻轻托住，手臂是一个圆，力量从背部来。'),
-  CC('C12', '头没留住（spotting）', ['没甩头', '留头', '头先转了'], '头颈', ['CT02', 'BA01'], ['CT02'],
-    '转之前先定一个看点，头最后离开、最先回来，下巴保持水平。'),
-  CC('C13', '往后出腿胯打开', ['胯开了', '骨盆转开'], '髋', ['CO05', 'TO04', 'CO01'], ['BR03', 'BR05', 'BR09'],
-    '往后出腿时两侧胯骨尽量朝前，外开在腿上，不在骨盆上；arabesque 允许打开多少以老师为准。'),
-  CC('C14', 'relevé 不够高', ['半脚尖不够高', '立不起来'], '足踝', ['FA05', 'FA07', 'FA06'], ['BA02', 'CT02'],
-    '往上"拔"而不是往上"跳"；高度来自小腿力量，会慢慢上来。'),
-  CC('C15', 'plié 脚跟离地', ['半蹲脚跟起来了', '蹲不下去'], '足踝', ['FL05', 'WU02', 'BR01'], ['BR01', 'BR06'],
-    'demi-plié 全程脚跟压地，蹲到脚跟要起来之前就停。'),
-  CC('C16', '膝盖内扣', ['膝盖往里倒'], '腿', ['TO01', 'TO04', 'BR01'], ['BR01', 'BR02', 'BR06'],
-    'plié 时膝盖对准第 2–3 趾，外开角度小一点也没关系。'),
-  CC('C17', '脚趾抓地', ['抓脚趾', '脚趾卷起来'], '足踝', ['FA01', 'FA02', 'BA01'], ['BR01', 'CT02', 'BA02'],
-    '脚趾长而放松地贴地，用足弓和小腿稳定，不用脚趾抠。'),
-  CC('C18', '上身晃 / 核心没收', ['身体晃', '核心散了'], '躯干', ['CO01', 'CO03', 'CO05'], ['BR04', 'BR10', 'BA04'],
-    '先稳住上身，再动腿；腿越快，上身越要安静。'),
-  CC('C19', 'arabesque 塌腰', ['后腿塌腰', '腰折了'], '腰背', ['CO05', 'CO01'], ['BA04', 'BR09'],
-    '后背整体向上延长再后伸，不要只折在腰的一个点上；腿可以低一点。'),
-  CC('C20', '落地太重', ['落地声音大', '跳完砸地'], '足踝', ['FA06', 'FA05', 'JP00'], ['JP00'],
-    '落地按脚尖—脚掌—脚跟的顺序，经过 demi-plié 缓冲，膝对脚尖。')
+  /* ---------- 老师的 10 条 ---------- */
+  CC('C02', '不要用脚强行外开', ['外开不够', '拧膝盖', '膝盖没对脚尖', '脚拧出来', '膝盖朝前'], '髋', ['TO05', 'TO01', 'TO03', 'TO08'], ['BR01', 'BR03', 'BR05', 'IN01'],
+    '外开从大腿根转出来，脚只开到膝盖能对准脚尖的角度。少一点外开、对线正确，比拧出来的大角度更安全。',
+    { src: T, focus: '髋主动外旋控制', why: '外开主要来自髋关节外旋。脚开得比髋能转的多，差的角度就会由膝和足去扭（足过度旋前、膝内扣），这正是老师 Lesson 1 讲的下肢动力链代偿。所以先练"从大腿骨转"的主动控制，按坐 → 侧卧 → 站 → 单腿逐步加难度。' }),
+  CC('C16', '不要向下坐 Plié', ['plié 坐下去', '膝盖内扣', '膝盖往里倒', 'plié 足弓塌'], '腿', ['FA16', 'FA01', 'IN01', 'FA11'], ['BR01', 'BR02', 'BR06'],
+    '下去的过程一直保持向上的感觉，最低点不放松；膝盖对准第 2–3 趾，上来时主动推地。',
+    { src: T, focus: '下肢排列、推地与离心控制', why: '"坐下去"是下蹲（离心）阶段丢了控制。先检查踝背屈够不够（不够时会脚跟早起或塌足弓来代偿），再练足弓在负重下保持住，然后用 4 拍慢速 demi-plié 把排列和推地整合起来；双腿离心落踵额外练小腿的离心控制。' }),
+  CC('C05', '不要用肩膀带动手臂', ['耸肩', '肩膀起来了', '脖子短了'], '肩背', ['SH02', 'SH01', 'BA07'], ['BR01', 'BR09', 'CT02', 'BA07'],
+    '肩膀往下放、脖子变长；手臂从背部发力，不从肩膀提起来。',
+    { src: T, focus: '肩胛与上肢协调', why: '手臂抬起时肩胛要跟着向上转，但同时保持下沉、贴住背，不往耳朵方向耸。弹力带练习先学会"肩胛往后往下、稳住"，靠墙滑臂学会举臂时肩胛的正确节律，最后在单腿平衡里配上手位。' }),
+  CC('C08', '不要用胯去抬腿', ['提胯', '动作腿胯起来了', '胯抬高了'], '髋', ['HP01', 'CO01', 'CO06', 'DV01'], ['BR04', 'BR09', 'BR10', 'BA02'],
+    '腿的高度不超过骨盆能保持水平的高度，两侧胯骨一样高。',
+    { src: T, focus: '核心与髋关节分离控制', why: '用胯抬腿是髋屈的主动力量或控制不够时，用骨盆和腰来"借"高度。先学会腿动而骨盆不动（仰卧屈髋分离），再加上对侧手脚（死虫）、加长力臂（落腿），最后用末端主动抬腿，把高度练在"骨盆不动"的范围内。' }),
+  CC('C03', '不要锁死膝关节', ['锁膝', '膝盖往后顶', '膝超伸', '膝没伸直'], '腿', ['KN01', 'CO04', 'FA10', 'BA01'], ['BR01', 'BR03', 'BA01', 'BA02'],
+    '伸直是"拉长"，不是往后锁死；膝超伸的人伸到正直就好，重心放在脚掌偏前。',
+    { src: T, focus: '腿部肌肉稳定关节练习', why: '锁膝时腿是被动"挂"在韧带和关节末端上的，肌肉没在工作。先用大腿前后一起收紧找到"正直"的位置，再用单腿臀桥加强腿后侧给膝后方主动支撑，最后在 relevé 和单腿站里保持这个位置。' }),
+  CC('C01', '半脚尖时不要倒脚', ['镰刀脚', '脚往外滚', 'sickling', '脚腕歪了', '半脚尖往外倒'], '足踝', ['FA02', 'FA04', 'FA07', 'FA05'], ['FA05', 'BA02', 'CT02', 'IN03'],
+    '立半脚尖时力线对准第 2 趾，大脚趾根部压住地面，从小腿到脚背是一条直线。',
+    { src: T, focus: '足踝稳定及压力分布', why: '倒脚是半脚尖时压力滑到小脚趾一侧（足内翻）。老师 Lesson 1 提到腓骨长肌负责外翻并稳定第一跖骨，所以先练大小脚趾分离（找到大脚趾根部的压力），再用弹力带外翻练腓骨肌，夹球 relevé 给即时反馈，最后在单腿 relevé 上整合。' }),
+  CC('C12', '转圈时身体不要往下沉', ['转圈下沉', '转的时候坐下去', '没留头', '头先转了'], '全身', ['FA05', 'BA02', 'IN03', 'CT01'], ['IN03', 'BA02', 'CT02'],
+    '从 plié 推地直接到 relevé 最高点，转的过程中头顶继续向上；转之前先定一个看点。',
+    { src: T, focus: '垂直支撑与旋转控制', why: '转圈下沉多半是 relevé 高度或小腿力量不够，或者推上去之后没有继续向上。单腿 relevé 打力量底子，retiré relevé 保持练在轴上停住，pirouette 垂直支撑练从 plié 推到最高点并停稳，留头练习放在最后。' }),
+  CC('C19', 'Arabesque 不要过度折腰', ['arabesque 塌腰', '后腿塌腰', '腰折了'], '腰背', ['FL02', 'HP02', 'SP01', 'CO05'], ['BA04', 'BR09', 'BR10'],
+    '后背整体向上延长再后伸，不要只折在腰的一个点上；腿可以低一点。',
+    { src: T, focus: '髋伸展与脊柱协调', why: '后腿往后抬需要髋伸展。髋前侧紧或臀部不出力时，后伸就全部堆在腰椎的一两节上。先拉开髂腰肌，再练腿往后"变长"时腰不拱（俯卧伸髋），然后练上背参与后伸，最后在四点跪 arabesque 里把三者合起来。' }),
+  CC('C07', 'Passé 时主力腿不要失去外开', ['主力腿外开丢了', '支撑腿坐胯', '主力腿坐胯', '主力腿没拔起来'], '髋', ['TO01', 'CO08', 'TO08', 'CT02'], ['CT02', 'BA02', 'IN03', 'BR06'],
+    '抬起动作腿以后，主力腿的大腿继续往外转，支撑侧向上拔，用臀部侧面把胯托住。',
+    { src: T, focus: '单腿承重与髋关节稳定', why: '单腿站时主力侧的髋既要承重，又要继续外旋。侧卧蚌式练外旋肌，跪姿侧桥练髋外侧和骨盆不往下掉，主力腿外开保持把两者带到站姿，最后在 retiré 平衡里整合。' }),
+  CC('C13', 'Tendu 时骨盆不要跟着移动', ['胯开了', '骨盆转开', '往后出腿胯打开', '出腿骨盆跟着走'], '髋', ['HP01', 'CO05', 'TO02', 'IN02'], ['BR03', 'BR04', 'BR05'],
+    '动作腿出去时骨盆保持方正、两侧胯骨朝前，外开在腿上，不在骨盆上；arabesque 允许打开多少以老师为准。',
+    { src: T, focus: '主力腿稳定与动作腿分离', why: 'Tendu 的关键是动作腿能独立于骨盆移动。仰卧屈髋分离先在最简单的姿势里学会"腿动骨盆不动"，四点跪 arabesque 练往后方向，侧卧外开抬腿练往旁方向，最后回到把杆做手扶胯骨的分段 tendu。' }),
+
+  /* ---------- 补充条目（待老师确认） ---------- */
+  CC('C09', '绷脚没推地 / 绷脚镰刀脚', ['脚没推出去', '脚底没力', '脚背没推地', '绷脚往里勾'], '足踝', ['FA14', 'FA03', 'FA15', 'IN02'], ['BR03', 'BR04', 'BR05'],
+    '出脚依次经过脚跟、半脚掌、脚尖，像把地板推开；绷脚方向对准第 2 趾。',
+    { focus: '足部肌群激活 + 分段推地', why: '老师 Lesson 1 讲过，绷脚不只是踝跖屈，还要前足和脚趾协调。脚趾主动舒展先让脚趾"长"出来，弹力带分段绷脚练顺序和对线，抓握训练练推地力量，最后在 tendu 上整合（对应老师目录 2-1、3-1、2-3、4-2）。' }),
+  CC('C17', '脚趾抓地', ['抓脚趾', '脚趾卷起来', '脚趾抠地'], '足踝', ['FA13', 'FA14', 'FA02', 'FA01'], ['BR01', 'CT02', 'BA02', 'BA01'],
+    '脚趾长而放松地贴地，用足弓和小腿稳定，不用脚趾抠。',
+    { focus: '足底感知 + 内在肌激活', why: '老师 Lesson 1：要学会感知并控制足底压力变化，而不是靠抓紧脚趾维持平衡。先用筋膜球提高足底感知，再练脚趾张开、大小脚趾分离，最后练足弓收缩，让足弓而不是脚趾来提供稳定。' }),
+  CC('C15', 'plié 脚跟离地', ['半蹲脚跟起来了', '蹲不下去'], '足踝', ['FA16', 'FL05', 'IN01'], ['BR01', 'BR06'],
+    'demi-plié 全程脚跟压地，蹲到脚跟要起来之前就停。',
+    { focus: '踝背屈活动度', why: '老师 Lesson 1：踝背屈活动受限时，plié 会脚跟提前抬起或出现其他代偿。膝碰墙先找到并改善踝背屈，小腿拉伸辅助，再回到慢速 demi-plié 里用。' }),
+  CC('C14', 'relevé 不够高', ['半脚尖不够高', '立不起来'], '足踝', ['FA03', 'FA10', 'FA05', 'FA06'], ['BA02', 'CT02', 'IN03'],
+    '往上"拔"而不是往上"跳"；高度来自小腿力量，会慢慢上来。',
+    { focus: '小腿力量 + 足部分段', why: '半脚尖高度要靠踝跖屈的力量和前足的活动。分段绷脚练前足，双腿到单腿 relevé 逐步加小腿负荷，离心落踵练下来时的控制。' }),
+  CC('C06', '重心在后', ['坐在脚跟上', '往后靠'], '全身', ['FA13', 'BA01', 'FA10', 'IN01'], ['BR01', 'BR03', 'CT02', 'BA02'],
+    '重心放在脚掌偏前一点，像随时能上半脚尖。',
+    { focus: '足底三点支撑感知', why: '老师 Lesson 1 的三点支撑：脚后跟、大脚趾根、小脚趾根。先松解足底提高感知，再在单腿平衡和 relevé 里找"偏前一点"的位置，最后带回 plié。' }),
+  CC('C04', '翘臀 / 骨盆前倾', ['撅屁股', '塌腰', '骨盆没摆正'], '骨盆', ['CO10', 'CO01', 'CO09', 'FL02'], ['BR01', 'BR02', 'BR09', 'BA04'],
+    '想象尾骨轻轻向下延长，腹部向上收，不是夹紧臀部。',
+    { focus: '呼吸与骨盆中立', why: '骨盆前倾常和肋骨外翻、腹部控制不足、髋前侧紧一起出现。先用 90/90 呼吸找到肋骨和骨盆的中立，死虫和臀桥练维持，髂腰肌拉伸处理髋前侧。' }),
+  CC('C10', '肋骨外翻', ['肋骨打开', '胸口顶出来'], '躯干', ['CO10', 'CO01', 'SH01'], ['BR09', 'BA04', 'CT02', 'BA07'],
+    '呼气时让前侧肋骨往下、往里收，背还是长的。',
+    { focus: '呼吸与躯干控制', why: '肋骨外翻常和吸气时胸口上顶、举手时用腰代偿有关。90/90 呼吸先练肋骨回收，死虫在四肢动的时候保持，靠墙滑臂在举臂时保持。' }),
+  CC('C11', '手肘塌', ['手臂塌了', '肘掉了'], '手臂', ['SH02', 'BA07'], ['BR01', 'BR03', 'BR09'],
+    '手肘像被下面轻轻托住，手臂是一个圆，力量从背部来。',
+    { focus: '肩胛与上肢协调', why: '手臂的圆是靠肩胛稳住、背部发力撑起来的，和"不要用肩膀带动手臂"是同一组训练。' }),
+  CC('C18', '上身晃 / 核心没收', ['身体晃', '核心散了'], '躯干', ['CO01', 'CO05', 'BA07'], ['BR04', 'BR10', 'BA04'],
+    '先稳住上身，再动腿；腿越快，上身越要安静。',
+    { focus: '躯干稳定', why: '四肢动的时候躯干不动：死虫（仰卧）→ 四点跪 arabesque（四点）→ 平衡加手臂（站立），一步步加难度。' }),
+  CC('C20', '落地太重', ['落地声音大', '跳完砸地'], '足踝', ['FA11', 'FA06', 'JP00'], ['JP00'],
+    '落地按脚尖—脚掌—脚跟的顺序，经过 demi-plié 缓冲，膝对脚尖。',
+    { focus: '离心控制与弹性缓冲', why: '老师 Lesson 1：足部负责吸收冲击。落地轻要靠小腿的离心控制：先双脚、再单脚慢速落踵，最后用小幅 pogo 练落地顺序。' })
 ];
 
 /* ---------- BASE_V1 assessment items ---------- */
@@ -2009,7 +2216,7 @@ const AREA_RULES = [
   { re: /膝/, label: '膝', cats: ['jump'], codes: ['BR01', 'BR02', 'BR06'] },
   { re: /髋|胯|腹股沟|臀|大腿|腘/, label: '髋和大腿', cats: ['turnout'], codes: ['BR05', 'BR09', 'BR10', 'BA04', 'CO05'] },
   { re: /腰|背|脊|骶|尾|核心|腹/, label: '腰背', cats: ['core'], codes: ['BR09', 'BR10', 'BA04'] },
-  { re: /肩|颈|手|腕|肘/, label: '上肢', cats: [], codes: ['CO02', 'CO03'] }
+  { re: /肩|颈|手|腕|肘/, label: '上肢', cats: ['upper'], codes: ['CO02', 'CO03'] }
 ];
 const FALLBACK_AREA = { label: '疼痛部位', cats: ['jump'], codes: ['FA05', 'FA06', 'BR10'] };
 const areaRule = area => AREA_RULES.find(r => r.re.test(area || '')) || FALLBACK_AREA;
@@ -4921,7 +5128,7 @@ const BLOCK = { warmup:'热身', main:'主体', cooldown:'放松', correction:'�
 const blockName = b => BLOCK[b] || b || '主体';
 const SIDE = { L:'左侧', R:'右侧', '':'' };
 const SIDE1 = { L:'左', R:'右', '':'' };
-const CAT = { barre:'把杆', footAnkle:'足踝', turnout:'外开', core:'核心', balance:'平衡', centre:'中间', jump:'跳跃', flex:'柔韧', warmup:'热身', custom:'自定义' };
+const CAT = { upper:'肩与手臂', barre:'把杆', footAnkle:'足踝', turnout:'外开', core:'核心', balance:'平衡', centre:'中间', jump:'跳跃', flex:'柔韧', warmup:'热身', custom:'自定义' };
 const CHARS = [['ache','酸胀'], ['dull','钝痛'], ['sharp','锐痛'], ['catch','卡住感']];
 const LOCS = [['muscle','肌肉'], ['tendon','肌腱'], ['bone','骨头'], ['joint','关节内']];
 const AREAS = ['脚掌/足弓', '踝前侧', '踝后侧/跟腱', '内踝', '小腿', '膝', '髋/腹股沟', '大腿后侧', '下背', '其他'];
@@ -8858,6 +9065,15 @@ const BT = window.BT;
 .lb-hero{background:var(--satin);border-radius:var(--radius);margin:4px 0 12px;padding:10px 8px 6px;text-align:center}
 .lb-hero svg{width:100%;max-width:300px;height:auto;display:block;margin:0 auto}
 .lb-hero .cap{font-size:11px;color:var(--ink2);margin-top:2px}
+.lb-vid{display:flex;gap:12px;align-items:center;text-decoration:none;color:var(--ink)}
+.lb-vid .play{width:40px;height:40px;border-radius:50%;background:var(--rose);color:#fff;display:flex;align-items:center;justify-content:center;flex:none}
+.lb-vid .t{font-weight:650;font-size:15px}
+.lb-vid .d{font-size:12px;color:var(--ink2);line-height:1.4;word-break:break-word}
+.fx-card{all:unset;box-sizing:border-box;display:block;width:100%;padding:12px 14px;border-radius:14px;background:var(--surface);border:1px solid var(--line);margin-bottom:8px;cursor:pointer}
+.fx-card .t{font-size:16px;font-weight:650}
+.fx-card .d{font-size:13px;color:var(--ink2);margin-top:3px}
+.fx-step{display:flex;gap:10px;align-items:flex-start}
+.fx-step i{font-style:normal;width:22px;height:22px;border-radius:50%;background:var(--satin);color:var(--rose);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none;margin-top:1px}
 .lb-tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
 .lb-cue{display:flex;gap:10px;align-items:flex-start;margin:0 0 10px;font-size:15px}
 .lb-cue i{font-style:normal;flex:none;width:22px;height:22px;border-radius:50%;background:var(--rose);color:var(--rose-ink);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px}
@@ -8941,7 +9157,7 @@ const BT = window.BT;
 /* ---------- shared helpers ---------- */
 const D = () => BT.DATA || { exercises:[], routines:{}, templates:{}, commonCorrections:[], glossary:[] };
 const CHEV = '<span class="chev">›</span>';
-const CAT = { barre:'把杆', footAnkle:'足踝', turnout:'外开与髋', core:'核心', balance:'平衡', centre:'中间', jump:'跳跃', flex:'柔韧', warmup:'热身放松', custom:'自定义' };
+const CAT = { upper:'肩与手臂', barre:'把杆', footAnkle:'足踝', turnout:'外开与髋', core:'核心', balance:'平衡', centre:'中间', jump:'跳跃', flex:'柔韧', warmup:'热身放松', custom:'自定义' };
 const CAT_ORDER = ['barre','footAnkle','turnout','core','balance','centre','jump','flex','warmup'];
 const LV = { L0:'零基础', L1:'入门', L2:'中级', L3:'进阶' };
 const lvText = s => String(s || '').replace(/L([0-3])/g, (m) => LV[m] || m);
@@ -8972,7 +9188,7 @@ const classWeekdays = () => new Set((BT.state.schedule || []).map(s => s.weekday
 
 /* ---------- v2 helpers ---------- */
 const AREAS = () => (BT.AREAS && BT.AREAS.length) ? BT.AREAS : ['足踝','髋与外开','核心','平衡','把杆技术','柔韧','跳跃','热身放松'];
-const CAT_AREA_FB = { footAnkle:'足踝', turnout:'髋与外开', core:'核心', balance:'平衡', centre:'平衡', barre:'把杆技术', flex:'柔韧', jump:'跳跃', warmup:'热身放松' };
+const CAT_AREA_FB = { upper:'肩与手臂', footAnkle:'足踝', turnout:'髋与外开', core:'核心', balance:'平衡', centre:'平衡', barre:'把杆技术', flex:'柔韧', jump:'跳跃', warmup:'热身放松' };
 const areaOf = code => { try { if (BT.areaOf) return BT.areaOf(code); } catch (e) {} const e = exOf(code); return e.area || CAT_AREA_FB[e.cat] || '其他'; };
 const missing = code => { try { return BT.missingProps ? (BT.missingProps(code) || []) : []; } catch (e) { return []; } };
 const allRoutines = () => { try { return BT.allRoutines ? BT.allRoutines() : (D().routines || {}); } catch (e) { return D().routines || {}; } };
@@ -9232,8 +9448,8 @@ function glossRows(q){
 BT.screens.library = {
   title: '动作库',
   render(el, p){
-    if (!p.seg) p.seg = p.glossary ? 'gloss' : 'ex';
-    const gloss = p.seg === 'gloss';
+    if (!p.seg) p.seg = p.glossary ? 'gloss' : p.fix ? 'fix' : 'ex';
+    const gloss = p.seg === 'gloss', fix = p.seg === 'fix';
     const counts = logCounts();
     const areas = AREAS();
     const exs = D().exercises || [];
@@ -9245,8 +9461,9 @@ BT.screens.library = {
       ${areas.map(a => `<button class="${p.area === a ? 'on' : ''}" data-act="area" data-v="${BT.esc(a)}">${BT.esc(a)}<small>${areaCount(a)}</small></button>`).join('')}
     </div>`;
     const listHtml = () => gloss ? glossRows(p.q) : exCards(filterExercises(p, counts), counts, p);
+    if (fix) { renderFixList(el, p); return; }
     el.innerHTML = `${BT.navbar({title: gloss ? '术语表' : '动作库'})}
-      <div class="seg" style="margin:4px 0 10px"><button data-act="seg" data-v="ex" class="${gloss ? '' : 'on'}">动作</button><button data-act="seg" data-v="gloss" class="${gloss ? 'on' : ''}">术语表</button></div>
+      <div class="seg" style="margin:4px 0 10px"><button data-act="seg" data-v="ex" class="${gloss || fix ? '' : 'on'}">动作</button><button data-act="seg" data-v="fix" class="${fix ? 'on' : ''}">按纠正找练习</button><button data-act="seg" data-v="gloss" class="${gloss ? 'on' : ''}">术语表</button></div>
       <div class="lb-search"><svg width="18" height="18" viewBox="0 0 20 20"><circle cx="8.5" cy="8.5" r="5.8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
         <input type="text" id="lb-q" placeholder="${gloss ? '搜索术语：中文 / 法语' : '搜索全部动作：中文 / 法语 / 编号'}" value="${BT.esc(p.q || '')}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"></div>
       ${gloss ? `<div id="lb-list">${listHtml()}</div>` : `
@@ -9263,6 +9480,59 @@ BT.screens.library = {
       nojump(){ p.noJump = !p.noJump; BT.refresh(); },
       safety(){ safetySheet(); }
     });
+  }
+};
+/* ---------- 按纠正找练习 ---------- */
+const fixes = () => D().commonCorrections || [];
+const fixesFor = code => fixes().filter(c => (c.links || []).includes(code));
+function videoCard(ex){
+  const v = ex.video;
+  if (!v) return '';
+  return `<div class="card"><a class="lb-vid" href="${BT.esc(v.url)}" target="_blank" rel="noopener">
+      <span class="play"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M5 3.5v9l7.5-4.5z" fill="currentColor"/></svg></span>
+      <span class="grow"><span class="t" style="display:block">看示范视频</span><span class="d" style="display:block">${BT.esc(v.title)} · ${BT.esc(v.ch)}</span></span></a>
+    ${v.note ? `<p class="small muted" style="margin:8px 0 0">${BT.esc(v.note)}</p>` : ''}
+    <p class="small muted" style="margin:6px 0 0">YouTube 视频，需要能打开 YouTube 的网络。要点以 app 和你的老师为准。</p></div>`;
+}
+function renderFixList(el, p){
+  const q = norm(p.q);
+  const all = fixes();
+  const match = c => !q || norm([c.text, c.focus, (c.synonyms || []).join(' ')].join(' | ')).includes(q);
+  const card = c => `<button class="fx-card" data-go="fix" data-p="${BT.p({id: c.id})}">
+      <div class="t">${BT.esc(c.text)}</div>
+      <div class="d">${c.focus ? BT.esc(c.focus) + ' · ' : ''}${(c.links || []).length} 个练习${(c.links || []).some(k => exOf(k).video) ? ' · 有视频' : ''}</div></button>`;
+  const teacher = all.filter(c => c.src === '老师' && match(c)), extra = all.filter(c => c.src !== '老师' && match(c));
+  el.innerHTML = `${BT.navbar({title: '按纠正找练习'})}
+    <div class="seg" style="margin:4px 0 10px"><button data-act="seg" data-v="ex">动作</button><button data-act="seg" data-v="fix" class="on">按纠正找练习</button><button data-act="seg" data-v="gloss">术语表</button></div>
+    <div class="lb-search"><svg width="18" height="18" viewBox="0 0 20 20"><circle cx="8.5" cy="8.5" r="5.8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <input type="text" id="lb-q" placeholder="老师说了什么？如：坐胯、镰刀脚、耸肩" value="${BT.esc(p.q || '')}" autocomplete="off" spellcheck="false" enterkeyhint="search"></div>
+    <div id="fx-list">${teacher.length ? `<p class="sec"><b>老师的纠正</b><span>${teacher.length} 条</span></p>${teacher.map(card).join('')}` : ''}
+    ${extra.length ? `<p class="sec"><b>其他常见纠正</b><span>待老师确认</span></p>${extra.map(card).join('')}` : ''}
+    ${!teacher.length && !extra.length ? '<p class="empty">没有找到，换个说法试试</p>' : ''}</div>
+    <p class="sample-note">课上听到哪句纠正，就点开那一条，按顺序练。</p>`;
+  const input = el.querySelector('#lb-q');
+  input.addEventListener('change', () => { p.q = input.value; BT.refresh(); });
+  input.addEventListener('keydown', ev => { if (ev.key === 'Enter') { p.q = input.value; BT.refresh(); } });
+  BT.bind(el, { seg(t){ p.seg = t.dataset.v; p.q = ''; BT.refresh(); } });
+}
+BT.screens.fix = {
+  title: '纠正',
+  render(el, p){
+    const c = fixes().find(x => x.id === p.id);
+    if (!c) { el.innerHTML = `${BT.navbar({title: '纠正'})}<p class="empty">没有找到这条纠正</p>`; return; }
+    const exLink = k => { const e = exOf(k); return `<a data-go="exercise" data-p="${BT.p({code: k})}" style="color:var(--rose);cursor:pointer">${BT.esc(e.zh)}</a>`; };
+    el.innerHTML = `${BT.navbar({title: c.src === '老师' ? '老师的纠正' : '常见纠正'})}
+      <div class="ttl" style="font-size:24px;margin-top:6px">“${BT.esc(c.text)}”</div>
+      ${c.focus ? `<p class="sub" style="margin-bottom:10px">对应专项训练：<b style="color:var(--rose)">${BT.esc(c.focus)}</b></p>` : ''}
+      <div class="card satin"><div style="font-weight:650;margin-bottom:4px">上课时想着</div><div class="small">${BT.esc(c.tip)}</div></div>
+      <p class="sec"><b>课下按顺序练</b><span>${(c.links || []).length} 个</span></p>
+      <div class="list">${(c.links || []).map((k, i) => { const e = exOf(k);
+        return `<div class="row" data-go="exercise" data-p="${BT.p({code: k})}"><div class="fx-step grow"><i>${i + 1}</i><div class="grow"><div class="t">${BT.esc(e.zh)}</div>
+          <div class="d">${e.fr ? `<span class="fr">${BT.esc(e.fr)}</span> · ` : ''}${BT.esc(doseText(e.dose, e.perSide, e.rt) || '')}${e.video ? ' · ▶ 有视频' : ''}</div></div></div>${CHEV}</div>`; }).join('')}</div>
+      ${c.why ? `<div class="card"><p class="lb-kv"><b>为什么练这些</b></p><p class="small" style="margin:4px 0 0;line-height:1.6">${BT.esc(c.why)}</p></div>` : ''}
+      ${(c.appearsIn || []).length ? `<div class="card"><p class="lb-kv"><b>练完回到这些动作里用</b></p><p class="small" style="margin:4px 0 0">${c.appearsIn.map(exLink).join('、')}</p></div>` : ''}
+      <div class="card"><p class="lb-kv"><b>审核</b>　<span class="tag amber">待老师审核</span></p>
+        <p class="small muted" style="margin:4px 0 0">${c.src === '老师' ? '纠正和训练方向来自老师的「常见动作纠正数据库」，具体练习由我们搭配，等老师确认。' : '这一条是我们补充的，等老师确认。'}</p></div>`;
   }
 };
 function safetySheet(){
@@ -9486,7 +9756,10 @@ BT.screens.exercise = {
       <div class="lb-tags">${tags.map(t => `<span class="tag">${BT.esc(t)}</span>`).join('')}
         ${ex.needsJump ? '<span class="tag amber">需跳</span>' : '<span class="tag green">可原地</span>'}${ex.needsSpace ? '<span class="tag amber">需空间</span>' : ''}
         <span class="tag">${BT.esc(RT_TAG[ex.rt] || '打卡')}</span></div>
-      <div class="lb-hero">${poseSVG(ex.cat)}<div class="cap">示意图 · 正式版为循环短视频</div></div>
+      <div class="lb-hero">${poseSVG(ex.cat)}<div class="cap">示意图</div></div>
+      ${videoCard(ex)}
+      ${fixesFor(ex.code).length ? `<p class="sec" style="margin-top:4px"><b>针对这些纠正</b><span>${fixesFor(ex.code).length} 条</span></p>
+        <div class="list">${fixesFor(ex.code).map(c => `<div class="row" data-go="fix" data-p="${BT.p({id: c.id})}"><div class="grow"><div class="t">“${BT.esc(c.text)}”</div>${c.focus ? `<div class="d">${BT.esc(c.focus)}</div>` : ''}</div>${CHEV}</div>`).join('')}</div>` : ''}
       ${corr.length ? `<p class="sec" style="margin-top:4px"><b>我的纠正</b><span>${active.length} 条进行中</span></p>
         <div class="list">${corr.slice(0, 3).map(c => `<div class="row" data-go="correction" data-p="${BT.p({id: c.id})}">
           <div class="grow"><div class="t">“${BT.esc(c.text)}”</div>
@@ -11268,7 +11541,8 @@ BT.screens.week = {
       <div class="row" data-act="cue" style="cursor:pointer"><div class="grow"><div class="t">关注点</div><div class="d">${v.cue ? BT.esc(v.cue) : '写一句老师常提醒你的话，跟练时会念给你听'}</div></div><span class="chev">›</span></div>
     </div>
     <div class="list">
-      <div class="row" data-go="library" style="cursor:pointer"><div class="grow"><div class="t">动作库</div><div class="d">每个动作的要点和常见错误</div></div><span class="chev">›</span></div>
+      <div class="row" data-go="library" data-p="${BT.p({fix: true})}" style="cursor:pointer"><div class="grow"><div class="t">按纠正找练习</div><div class="d">老师说"不要用脚强行外开"，课下练什么</div></div><span class="chev">›</span></div>
+      <div class="row" data-go="library" style="cursor:pointer"><div class="grow"><div class="t">动作库</div><div class="d">每个动作的要点、常见错误和示范视频</div></div><span class="chev">›</span></div>
       <div class="row" data-go="me" style="cursor:pointer"><div class="grow"><div class="t">家里的道具、身体情况、数据</div></div><span class="chev">›</span></div>
     </div>`;
     el.innerHTML = h;
